@@ -1,0 +1,3 @@
+package com.incubyte.ticket.booking;
+import jakarta.validation.Valid; import org.springframework.web.bind.annotation.*; import java.util.List; import org.springframework.security.core.Authentication;
+@RestController @RequestMapping("/api/bookings") public class BookingController {private final BookingService bookings;public BookingController(BookingService b){bookings=b;}@GetMapping("/me") public List<BookingDtos.BookingResponse> mine(Authentication a){return bookings.mine(a.getName());}@PostMapping("/{id}/cancel") public BookingDtos.BookingResponse cancel(@PathVariable long id,Authentication a){return bookings.cancel(id,a.getName());}}

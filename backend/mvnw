@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MAVEN_VERSION=3.9.9
+MAVEN_HOME="$SCRIPT_DIR/.maven/apache-maven-$MAVEN_VERSION"
+if [ ! -x "$MAVEN_HOME/bin/mvn" ]; then
+  mkdir -p "$SCRIPT_DIR/.maven"
+  ARCHIVE="$SCRIPT_DIR/.maven/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+  curl -fsSL "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz" -o "$ARCHIVE"
+  tar -xzf "$ARCHIVE" -C "$SCRIPT_DIR/.maven"
+fi
+exec "$MAVEN_HOME/bin/mvn" "$@"

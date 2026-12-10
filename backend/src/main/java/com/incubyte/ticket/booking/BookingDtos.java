@@ -1,0 +1,3 @@
+package com.incubyte.ticket.booking;
+import jakarta.validation.constraints.Min; import java.math.BigDecimal; import java.time.Instant; import com.incubyte.ticket.event.EventDtos.EventResponse;
+public final class BookingDtos {private BookingDtos(){} public record CountRequest(@Min(1) int tickets){} public record SeatsRequest(@Min(1) int seats){} public record BookingResponse(Long id,EventResponse event,int tickets,BigDecimal totalPrice,Instant bookedAt,BookingStatus status){public static BookingResponse from(Booking b){return new BookingResponse(b.getId(),EventResponse.from(b.getEvent()),b.getTickets(),b.getTotalPrice(),b.getBookedAt(),b.getStatus());}}}
